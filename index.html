@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наргиза</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffc2d1;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    .container {
+      z-index: 10;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      font-size: 1.2rem;
+      color: #222;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+      background-color: #0b8a1e;
+      font-size: 20px;
+      padding: 12px 26px;
+    }
+
+    #yesBtn:hover {
+      background-color: #097319;
+    }
+
+    #noBtn {
+      background-color: #e60000;
+      font-size: 20px;
+      padding: 12px 26px;
+      position: relative;
+    }
+
+    #noBtn:hover {
+      background-color: #c70000;
+    }
+
+    #successMessage {
+      display: none;
+    }
+
+    #successMessage h1 {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+    }
+
+    #successMessage p {
+      font-size: 1.4rem;
+      color: #222;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      color: #ff4d6d;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainScreen">
+    <h1>Наргиза, давай начнем все заново</h1>
+    <p class="subtitle">попробуем?</p>
+    <div class="buttons">
+      <button id="yesBtn">Да</button>
+      <button id="noBtn">Нет</button>
+    </div>
+  </div>
+
+  <div class="container" id="successMessage">
+    <h1>Спасибо! ❤️</h1>
+    <p>Я тебя очень люблю</p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const mainScreen = document.getElementById('mainScreen');
+    const successMessage = document.getElementById('successMessage');
+
+    let yesFontSize = 20;
+    let yesPaddingY = 12;
+    let yesPaddingX = 26;
+
+    noBtn.addEventListener('click', () => {
+      // Увеличиваем кнопку "Да"
+      yesFontSize += 8;
+      yesPaddingY += 6;
+      yesPaddingX += 14;
+      yesBtn.style.fontSize = yesFontSize + 'px';
+      yesBtn.style.padding = `${yesPaddingY}px ${yesPaddingX}px`;
+
+      // Перемещаем кнопку "Нет" в случайное место
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+      const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      mainScreen.style.display = 'none';
+      noBtn.style.display = 'none';
+      successMessage.style.display = 'block';
+
+      // Запускаем много сердечек после нажатия "Да"
+      for (let i = 0; i < 25; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 14 + 16) + 'px';
+      const duration = Math.random() * 3 + 4;
+      heart.style.animationDuration = duration + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    // Постоянно летающие сердечки на фоне
+    setInterval(createHeart, 600);
+  </script>
+
+</body>
+</html>
